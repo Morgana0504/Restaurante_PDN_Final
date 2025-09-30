@@ -1,0 +1,29 @@
+-- Crear base de datos
+CREATE DATABASE IF NOT EXISTS restaurante CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE restaurante;
+
+-- Tabla de usuarios
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario VARCHAR(100) NOT NULL UNIQUE,
+  correo VARCHAR(150) NOT NULL UNIQUE,
+  contraseña VARCHAR(255) NOT NULL,
+  creado_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Nueva tabla de pedidos adaptada al formulario
+CREATE TABLE IF NOT EXISTS pedidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre_cliente VARCHAR(100) NOT NULL,
+  fecha_entrega DATE NOT NULL,
+  hora_entrega TIME NOT NULL,
+  tipo_entrega ENUM('fisica', 'domicilio') NOT NULL,
+  direccion_entrega VARCHAR(255), -- solo si es domicilio
+  metodo_pago ENUM('fisico', 'digital') NOT NULL,
+  tarjeta VARCHAR(20), -- solo si es digital
+  productos TEXT, -- listado de productos si se usa carrito
+  total DECIMAL(10,2) NOT NULL,
+  baucher TEXT, -- HTML o texto del baucher generado
+  fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+;
